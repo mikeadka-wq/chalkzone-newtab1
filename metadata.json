@@ -1,0 +1,6 @@
+{
+  "name": "ChalkZone Studio",
+  "description": "Papan tulis hitam interaktif bergaya ChalkZone dengan efek kapur ajaib, portal selamat datang, dan karakter animasi pemegang logo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,496 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cabin Sketch", system-ui, sans-serif;
+  --font-chalk: "Patrick Hand", system-ui, sans-serif;
+  --color-board: #121716;
+  --color-board-deep: #0c100f;
+  --color-chalk: #f5f2ea;
+  --color-chalk-soft: #c7c3b8;
+  --color-magic: #38bdf8;
+  --color-magic-glow: #7dd3fc;
+  --color-wood: #4f3524;
+  --color-wood-dark: #2e1d13;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: var(--font-chalk);
+    background-color: var(--color-board);
+    color: var(--color-chalk);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Realistic chalkboard slate texture with smudged chalk dust clouds */
+.chalkboard-surface {
+  background-color: #131817;
+  background-image:
+    radial-gradient(ellipse 68% 58% at 50% 42%, rgba(56, 74, 68, 0.28) 0%, rgba(18, 23, 22, 0.72) 55%, rgba(9, 12, 11, 0.96) 100%),
+    radial-gradient(circle at 22% 28%, rgba(245, 242, 234, 0.045) 0%, transparent 42%),
+    radial-gradient(circle at 78% 64%, rgba(56, 189, 248, 0.05) 0%, transparent 44%),
+    radial-gradient(circle at 46% 78%, rgba(245, 242, 234, 0.035) 0%, transparent 38%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.008) 0px,
+      rgba(255, 255, 255, 0.008) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.006) 0px,
+      rgba(255, 255, 255, 0.006) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+}
+
+/* Subtle horizontal chalk smudge grain overlay */
+.chalk-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+/* Chalk text crisp dusted glow */
+.chalk-text {
+  text-shadow:
+    0 0 2px rgba(245, 242, 234, 0.55),
+    1px 1px 0 rgba(0, 0, 0, 0.4);
+  filter: url(#chalk-rough);
+}
+
+.chalk-text-magic {
+  text-shadow:
+    0 0 12px rgba(56, 189, 248, 0.72),
+    0 0 26px rgba(56, 189, 248, 0.35),
+    1px 1px 0 rgba(0, 0, 0, 0.45);
+}
+
+.chalk-stroke-filter {
+  filter: url(#chalk-rough);
+}
+
+/* Dashed chalk border effect */
+.chalk-frame {
+  border: 2px dashed rgba(245, 242, 234, 0.28);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.32);
+}
+
+/* Wooden chalk ledge */
+.wood-ledge {
+  background: linear-gradient(
+    180deg,
+    #6b4931 0%,
+    #4c3221 26%,
+    #352216 82%,
+    #21140d 100%
+  );
+  box-shadow:
+    inset 0 2px 3px rgba(255, 224, 190, 0.18),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.45),
+    0 -10px 26px rgba(0, 0, 0, 0.5);
+}
+
+/* Chalk stick realistic cylinder look */
+.chalk-stick {
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.45),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.35),
+    0 3px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* Portal intro stroke draw animations */
+@keyframes portal-draw {
+  0% {
+    stroke-dashoffset: 1450;
+    opacity: 0.2;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes portal-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes portal-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes portal-zoom-out {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  45% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(3.6);
+    opacity: 0;
+  }
+}
+
+@keyframes letter-chalk-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(-8deg) translateY(10px);
+    filter: blur(2px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.12) rotate(2deg) translateY(-2px);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes chalk-tip-wiggle {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-32deg);
+  }
+  50% {
+    transform: translate(3px, -5px) rotate(-25deg);
+  }
+}
+
+@keyframes character-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.18) translateY(84px) rotate(-6deg);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(1.06) translateY(-10px) rotate(2deg);
+  }
+  80% {
+    transform: scale(0.97) translateY(4px) rotate(-1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes character-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes character-jump {
+  0% {
+    transform: scale(1, 1) translateY(0);
+  }
+  18% {
+    transform: scale(1.1, 0.88) translateY(6px);
+  }
+  46% {
+    transform: scale(0.92, 1.09) translateY(-32px) rotate(-4deg);
+  }
+  68% {
+    transform: scale(1.05, 0.96) translateY(0) rotate(3deg);
+  }
+  100% {
+    transform: scale(1, 1) translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes blink-eyes {
+  0%,
+  44%,
+  48%,
+  100% {
+    transform: scaleY(1);
+  }
+  46% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes placard-sway {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes wave-arm {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes portal-aura {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.82;
+  }
+}
+
+@keyframes scarf-flutter {
+  0%,
+  100% {
+    transform: rotate(0deg) skewX(0deg);
+  }
+  50% {
+    transform: rotate(-6deg) skewX(8deg);
+  }
+}
+
+@keyframes caret-blink {
+  0%,
+  48% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes stage-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-portal-draw {
+  stroke-dasharray: 1450;
+  animation: portal-draw 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-portal-spin {
+  animation: portal-spin-slow 16s linear infinite;
+}
+
+.animate-portal-spin-reverse {
+  animation: portal-spin-reverse 11s linear infinite;
+}
+
+.animate-portal-exit {
+  animation: portal-zoom-out 0.85s cubic-bezier(0.55, 0, 0.15, 1) forwards;
+}
+
+.animate-letter-pop {
+  animation: letter-chalk-pop 0.34s cubic-bezier(0.18, 1.32, 0.4, 1) both;
+}
+
+.animate-chalk-tip {
+  animation: chalk-tip-wiggle 0.42s ease-in-out infinite;
+}
+
+.animate-character-enter {
+  animation: character-enter 0.62s cubic-bezier(0.18, 1.25, 0.36, 1) both;
+}
+
+.animate-character-float {
+  animation: character-float 3.2s ease-in-out infinite;
+}
+
+.animate-character-jump {
+  animation: character-jump 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-blink {
+  transform-origin: center;
+  animation: blink-eyes 4.2s infinite;
+}
+
+.animate-placard-sway {
+  transform-origin: center bottom;
+  animation: placard-sway 3.6s ease-in-out infinite;
+}
+
+.animate-wave-arm {
+  transform-origin: 140px 236px;
+  animation: wave-arm 2.4s ease-in-out infinite;
+}
+
+.animate-portal-aura {
+  animation: portal-aura 3.4s ease-in-out infinite;
+}
+
+.animate-scarf {
+  transform-origin: 170px 218px;
+  animation: scarf-flutter 2.2s ease-in-out infinite;
+}
+
+.animate-caret-blink {
+  animation: caret-blink 0.9s step-end infinite;
+}
+
+.animate-stage-enter {
+  animation: stage-fade-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes character-stroll {
+  0% {
+    transform: translateX(0px);
+  }
+  20% {
+    transform: translateX(108px);
+  }
+  30% {
+    transform: translateX(108px) scaleX(1);
+  }
+  50% {
+    transform: translateX(0px);
+  }
+  70% {
+    transform: translateX(-108px);
+  }
+  80% {
+    transform: translateX(-108px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+@keyframes character-walk-bob {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1.8deg);
+  }
+  25% {
+    transform: translateY(-9px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(0px) rotate(1.8deg);
+  }
+  75% {
+    transform: translateY(-9px) rotate(0deg);
+  }
+}
+
+@keyframes walk-leg-left {
+  0%,
+  100% {
+    transform: rotate(22deg);
+  }
+  50% {
+    transform: rotate(-22deg);
+  }
+}
+
+@keyframes walk-leg-right {
+  0%,
+  100% {
+    transform: rotate(-22deg);
+  }
+  50% {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes walk-track-pulse {
+  0%,
+  100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.animate-character-stroll {
+  animation: character-stroll 9.5s ease-in-out infinite;
+}
+
+.animate-walk-bob {
+  animation: character-walk-bob 0.62s ease-in-out infinite;
+}
+
+.animate-walk-leg-left {
+  transform-box: view-box;
+  transform-origin: 162px 318px;
+  animation: walk-leg-left 0.62s ease-in-out infinite;
+}
+
+.animate-walk-leg-right {
+  transform-box: view-box;
+  transform-origin: 198px 318px;
+  animation: walk-leg-right 0.62s ease-in-out infinite;
+}
+
+.animate-walk-track {
+  animation: walk-track-pulse 2.2s ease-in-out infinite;
+}
+
+/* Scrollbar tidy for gallery */
+.chalk-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.chalk-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+.chalk-scroll::-webkit-scrollbar-thumb {
+  background: rgba(245, 242, 234, 0.22);
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-portal-spin,
+  .animate-portal-spin-reverse,
+  .animate-chalk-tip,
+  .animate-character-float,
+  .animate-placard-sway,
+  .animate-wave-arm,
+  .animate-portal-aura,
+  .animate-scarf,
+  .animate-blink,
+  .animate-character-stroll,
+  .animate-walk-bob,
+  .animate-walk-leg-left,
+  .animate-walk-leg-right,
+  .animate-walk-track {
+    animation: none !important;
+  }
+}

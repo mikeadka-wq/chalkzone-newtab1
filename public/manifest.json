@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "ChalkZone New Tab — Papan Tulis Kapur Ajaib",
+  "version": "1.0.0",
+  "description": "Ganti halaman tab baru Google Chrome dengan papan tulis hitam interaktif bergaya ChalkZone, efek kapur ajaib, dan karakter pemegang logo.",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "action": {
+    "default_title": "ChalkZone Studio"
+  },
+  "permissions": []
+}
